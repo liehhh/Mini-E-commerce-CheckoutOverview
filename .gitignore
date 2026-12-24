@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Embedded PostgreSQL data
+.data/

@@ -1,0 +1,24 @@
+{
+  "name": "@mini-checkout/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "db:start": "node --env-file-if-exists=../../.env src/db/start.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=../../.env src/db/migrate.ts",
+    "db:seed": "node --env-file-if-exists=../../.env src/db/seed.ts",
+    "db:reset": "node --env-file-if-exists=../../.env src/db/reset.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "embedded-postgres": "18.7.0-beta.19"
+  }
+}

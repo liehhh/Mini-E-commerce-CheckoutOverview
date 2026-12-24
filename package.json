@@ -1,0 +1,31 @@
+{
+  "name": "mini-checkout",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^26.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:start": "npm run db:start --workspace @mini-checkout/api",
+    "db:generate": "npm run db:generate --workspace @mini-checkout/api --",
+    "db:migrate": "npm run db:migrate --workspace @mini-checkout/api",
+    "db:seed": "npm run db:seed --workspace @mini-checkout/api",
+    "db:reset": "npm run db:reset --workspace @mini-checkout/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
