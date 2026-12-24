@@ -102,7 +102,7 @@ const catalogue: (typeof products.$inferInsert)[] = [
   },
 ];
 
-try {
+export async function seedProducts() {
   // Skip existing products so seeding again never resets stock that orders reduced.
   const inserted = await db
     .insert(products)
@@ -113,6 +113,12 @@ try {
   console.log(
     `Added ${inserted.length} products, skipped ${catalogue.length - inserted.length}.`,
   );
-} finally {
-  await pool.end();
+}
+
+if (import.meta.main) {
+  try {
+    await seedProducts();
+  } finally {
+    await pool.end();
+  }
 }
