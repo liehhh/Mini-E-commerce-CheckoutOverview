@@ -41,6 +41,17 @@ easy to explain, so prefer simple, readable code over clever code.
 - Out of scope: accounts, real payments, tax, admin screens, search, Redis,
   queues, microservices.
 
+## Git
+
+- One logical change per commit, in Conventional Commits format with an
+  imperative subject under 72 characters. Add a short body only when the reason
+  is not obvious.
+- Lint, type check and related tests must pass before each commit.
+- Never add Co-Authored-By, "Generated with" lines or any other AI attribution.
+  AI use is disclosed in the README.
+- Never amend, rebase, force or change dates on existing commits.
+- Never push or sign in to GitHub. The project owner does that.
+
 ## Testing policy
 
 Keep the suite small: about 10-15 tests in the finished project, covering only:
