@@ -22,6 +22,7 @@ npm run dev
 Open <http://localhost:5173>. If that port is taken, the next free one is used, so check the address the command prints. The first start creates the database and adds 12 products. Press Ctrl+C to stop everything.
 
 - **Versions:** tested with Node.js 26.15.1 and 24.22.3 on Windows 11. An older Node.js 24 release may show an `EBADENGINE` version warning during `npm install`.
+- **Windows:** use a normal terminal, not one opened as administrator. PostgreSQL refuses to start with administrator rights.
 - **Ports:** the API uses port 3000 and the database uses 5433. To move the API, copy `.env.example` to `.env` and set `PORT`.
 - **Install messages:** some npm versions list packages whose install scripts were not run. Nothing needs approving.
 
@@ -71,7 +72,7 @@ It adds a product, changes the quantity, checks the total, places an order and r
 
 Other checks: `npm run lint`, `npm run typecheck` and `npm run build`.
 
-The [CI workflow](.github/workflows/ci.yml) runs these checks on Ubuntu, Windows and macOS, and the browser test on Ubuntu.
+The [CI workflow](.github/workflows/ci.yml) runs lint, type check and build on Ubuntu, Windows and macOS, the unit and API tests on Ubuntu and macOS, and the browser test on Ubuntu. The tests do not run on Windows there, because GitHub runs those jobs as administrator.
 
 ## Architecture
 

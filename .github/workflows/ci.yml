@@ -31,7 +31,11 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
+      # GitHub runs Windows jobs as administrator, and PostgreSQL refuses to start
+      # with administrator rights. The tests need a real PostgreSQL server, so
+      # they run only on the other systems.
+      - if: runner.os != 'Windows'
+        run: npm test
       - run: npm run build
 
   browser-test:
