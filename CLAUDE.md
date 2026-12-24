@@ -95,5 +95,7 @@ npm run build          # build the web app into apps/web/dist
 npm run lint           # ESLint and Prettier check
 npm run format         # fix formatting
 npm run typecheck
-npm test
+npm test               # unit and API tests
+npx playwright install chromium   # once, before the browser test
+npm run test:e2e       # browser test, with its own database and ports
 ```

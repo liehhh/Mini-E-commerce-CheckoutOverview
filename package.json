@@ -17,8 +17,9 @@
     "build": "npm run build --workspaces --if-present",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "tsc --project scripts && npm run typecheck --workspaces --if-present",
+    "typecheck": "tsc --project scripts && tsc --project e2e && npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
+    "test:e2e": "playwright test --config e2e",
     "db:start": "npm run db:start --workspace @mini-checkout/api",
     "db:generate": "npm run db:generate --workspace @mini-checkout/api --",
     "db:migrate": "npm run db:migrate --workspace @mini-checkout/api",
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
