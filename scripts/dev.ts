@@ -1,9 +1,12 @@
-import { isProjectDatabase, pool } from './db/client.ts';
-import { embedded, externalUrl } from './db/config.ts';
-import { isPortInUse, startEmbedded } from './db/embedded.ts';
-import { applyMigrations } from './db/migrate.ts';
-import { seedProducts } from './db/seed.ts';
-import { startServer } from './server.ts';
+// Starts the whole project: database, migrations, seed, API and web app.
+import { resolve } from 'node:path';
+import { createServer as createWebServer, type ViteDevServer } from 'vite';
+import { isProjectDatabase, pool } from '../apps/api/src/db/client.ts';
+import { embedded, externalUrl } from '../apps/api/src/db/config.ts';
+import { isPortInUse, startEmbedded } from '../apps/api/src/db/embedded.ts';
+import { applyMigrations } from '../apps/api/src/db/migrate.ts';
+import { seedProducts } from '../apps/api/src/db/seed.ts';
+import { startServer } from '../apps/api/src/server.ts';
 
 async function startDatabaseIfNeeded() {
   if (externalUrl) {
@@ -22,6 +25,7 @@ async function startDatabaseIfNeeded() {
 }
 
 const database = await startDatabaseIfNeeded();
+let web: ViteDevServer | undefined;
 
 try {
   if (externalUrl) {
@@ -34,13 +38,27 @@ try {
     await applyMigrations();
     await seedProducts();
   }
-  const stopServer = await startServer();
-  // embedded-postgres also listens for Ctrl+C and stops the database we started.
-  process.once('SIGINT', () => void stopServer());
-  process.once('SIGTERM', () => void stopServer());
+
+  web = await createWebServer({
+    root: resolve(import.meta.dirname, '../apps/web'),
+    clearScreen: false,
+  });
+  await web.listen();
+  // Vite picks the next free port when 5173 is taken, so ask for the real one.
+  const shopUrl = web.resolvedUrls?.local[0]?.replace(/\/$/, '');
+
+  const stopApi = await startServer({ shopUrl });
+  console.log(`\nShop is ready: ${shopUrl}`);
+
+  // embedded-postgres also listens for Ctrl+C. It stops the database we started
+  // and then ends this process.
+  const stop = () => void Promise.all([web?.close(), stopApi()]);
+  process.once('SIGINT', stop);
+  process.once('SIGTERM', stop);
 } catch (error) {
   console.error(error);
   process.exitCode = 1;
+  await web?.close();
   await pool.end();
   await database?.stop();
 }

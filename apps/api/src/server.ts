@@ -1,13 +1,13 @@
 import { once } from 'node:events';
 import { createServer } from 'node:http';
-import { createApp } from './app.ts';
+import { createApp, type AppOptions } from './app.ts';
 import { pool } from './db/client.ts';
 import { logger } from './logger.ts';
 
 const SHUTDOWN_LIMIT_MS = 5000;
 
 // Starts the API and returns a function that stops it.
-export async function startServer() {
+export async function startServer(options?: AppOptions) {
   const port = Number(process.env.PORT || 3000);
   const host = process.env.HOST || 'localhost';
 
@@ -16,7 +16,7 @@ export async function startServer() {
     logger.error({ err: error }, 'Lost an idle database connection');
   });
 
-  const server = createServer(createApp());
+  const server = createServer(createApp(options));
   server.listen(port, host);
   await once(server, 'listening');
   logger.info(`API is ready on http://${host}:${port}`);
