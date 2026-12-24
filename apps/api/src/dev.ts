@@ -24,8 +24,16 @@ async function startDatabaseIfNeeded() {
 const database = await startDatabaseIfNeeded();
 
 try {
-  await applyMigrations();
-  await seedProducts();
+  if (externalUrl) {
+    // This server may be shared, so changing it is a deliberate step.
+    console.log(
+      'DATABASE_URL is set, so migrations and seed data are not applied. ' +
+        'To apply them, run:\n  npm run db:migrate\n  npm run db:seed',
+    );
+  } else {
+    await applyMigrations();
+    await seedProducts();
+  }
   const stopServer = await startServer();
   // embedded-postgres also listens for Ctrl+C and stops the database we started.
   process.once('SIGINT', () => void stopServer());

@@ -35,6 +35,8 @@ easy to explain, so prefer simple, readable code over clever code.
   Never edit a migration that has been applied.
 - If `DATABASE_URL` is set, use that server. Otherwise use embedded PostgreSQL on
   port 5433, with its data in `.data/`.
+- `npm run dev` migrates and seeds only embedded PostgreSQL. With `DATABASE_URL`
+  set, it prints the commands to run instead.
 - Embedded PostgreSQL has no password and is for local development only. Any real
   deployment must set `DATABASE_URL` to a server with its own login.
 - npm scripts must work in PowerShell, macOS and Linux.
