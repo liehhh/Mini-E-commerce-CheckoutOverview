@@ -1,9 +1,28 @@
 import {
   errorResponseSchema,
+  orderSchema,
   productSchema,
   quoteSchema,
+  type ErrorDetail,
   type QuoteRequest,
 } from '@mini-checkout/contracts';
+
+const TIMEOUT_MS = 15_000;
+
+// The API understood the request and refused it, so nothing was saved. Any other
+// failure (network, timeout, 5xx, unreadable answer) leaves the result unknown.
+export class ApiError extends Error {
+  readonly status: number;
+  readonly code: string;
+  readonly details: ErrorDetail[];
+
+  constructor(status: number, code: string, details: ErrorDetail[]) {
+    super(`The API answered ${status} ${code}`);
+    this.status = status;
+    this.code = code;
+    this.details = details;
+  }
+}
 
 // Checks every response against the shared contract, so the rest of the app can
 // trust its types.
@@ -13,10 +32,14 @@ async function request<T>(
   options?: RequestInit,
 ) {
   const response = await fetch(path, options);
-  const body: unknown = await response.json();
+  if (response.status >= 500) {
+    throw new Error(`The API failed with status ${response.status}`);
+  }
 
+  const body: unknown = await response.json();
   if (!response.ok) {
-    throw new Error(errorResponseSchema.parse(body).error.message);
+    const { code, details } = errorResponseSchema.parse(body).error;
+    throw new ApiError(response.status, code, details);
   }
   return schema.parse(body);
 }
@@ -31,5 +54,18 @@ export function fetchQuote(items: QuoteRequest['items'], signal: AbortSignal) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ items } satisfies QuoteRequest),
     signal,
+  });
+}
+
+export function fetchOrder(id: string, signal: AbortSignal) {
+  return request(`/api/orders/${encodeURIComponent(id)}`, orderSchema, {
+    signal,
+  });
+}
+
+export function cancelOrder(id: string) {
+  return request(`/api/orders/${encodeURIComponent(id)}/cancel`, orderSchema, {
+    method: 'POST',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
 }

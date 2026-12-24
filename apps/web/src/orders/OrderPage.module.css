@@ -1,0 +1,25 @@
+.intro {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+}
+
+.details {
+  margin: 1.5rem 0 2rem;
+}
+
+.details > div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  padding: 0.375rem 0;
+}
+
+.details dt {
+  color: var(--color-muted);
+}
+
+/* Long names, emails and order numbers must not widen the page. */
+.details dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

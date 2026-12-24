@@ -2,18 +2,20 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
+import { ApiError } from './api.ts';
 import { CartPage } from './cart/CartPage.tsx';
 import { CartProvider } from './cart/CartProvider.tsx';
 import { CatalogPage } from './catalog/CatalogPage.tsx';
 import { Layout } from './components/Layout.tsx';
 import './global.css';
 import { NotFoundPage } from './NotFoundPage.tsx';
+import { OrderPage } from './orders/OrderPage.tsx';
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      // Retry once, then show the error quickly.
-      retry: 1,
+      // Retry once, then show the error quickly. A refusal would not change.
+      retry: (failures, error) => failures < 1 && !(error instanceof ApiError),
       // When offline, fail with a retry button instead of waiting silently.
       networkMode: 'always',
     },
@@ -26,6 +28,7 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <CatalogPage /> },
       { path: '/cart', element: <CartPage /> },
+      { path: '/orders/:id', element: <OrderPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

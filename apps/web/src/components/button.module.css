@@ -19,6 +19,18 @@
   color: var(--color-page);
 }
 
+/* The main action of a page. */
+.primary {
+  composes: button;
+  background: var(--color-accent);
+  color: var(--color-page);
+}
+
+.primary:hover {
+  border-color: var(--color-text);
+  background: var(--color-text);
+}
+
 .button:disabled,
 .button[aria-disabled='true'] {
   border-color: var(--color-line);
