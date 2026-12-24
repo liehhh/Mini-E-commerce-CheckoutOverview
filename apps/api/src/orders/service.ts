@@ -12,7 +12,12 @@ import { db, type Transaction } from '../db/client.ts';
 import { AppError } from '../errors.ts';
 import { calculateLineTotal, calculateTotals } from '../pricing.ts';
 import { changeStock, lockProducts } from '../products/repository.ts';
-import { findOrderById, findOrderByKey, insertOrder } from './repository.ts';
+import {
+  findOrderById,
+  findOrderByKey,
+  insertOrder,
+  markCancelled,
+} from './repository.ts';
 
 function keyReusedError() {
   return new AppError(
@@ -164,4 +169,35 @@ export async function getOrder(id: string) {
     throw orderNotFoundError();
   }
   return order;
+}
+
+export async function cancelOrder(id: string) {
+  return db.transaction(
+    async (tx) => {
+      // Of two simultaneous cancels, the second waits for this update and then
+      // no longer finds a placed order, so stock is returned only once.
+      const cancelled = await markCancelled(tx, id);
+      const order = await findOrderById(tx, id);
+      if (!order) {
+        throw orderNotFoundError();
+      }
+      if (!cancelled) {
+        throw new AppError(
+          409,
+          'ORDER_ALREADY_CANCELLED',
+          'This order is already cancelled.',
+        );
+      }
+
+      await lockProducts(
+        tx,
+        order.items.map((item) => item.productId),
+      );
+      for (const { productId, quantity } of order.items) {
+        await changeStock(tx, productId, quantity);
+      }
+      return order;
+    },
+    { isolationLevel: 'read committed' },
+  );
 }

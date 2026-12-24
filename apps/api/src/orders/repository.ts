@@ -1,5 +1,5 @@
 import type { Order, OrderItem } from '@mini-checkout/contracts';
-import { asc, eq } from 'drizzle-orm';
+import { and, asc, eq } from 'drizzle-orm';
 import type { Reader, Transaction } from '../db/client.ts';
 import { orderItems, orders } from '../db/schema.ts';
 
@@ -68,4 +68,14 @@ export async function insertOrder(
     .insert(orderItems)
     .values(items.map((item) => ({ ...item, orderId: row.id })));
   return toOrder(row, items);
+}
+
+// Returns false when the order is missing or already cancelled.
+export async function markCancelled(tx: Transaction, id: string) {
+  const updated = await tx
+    .update(orders)
+    .set({ status: 'cancelled' })
+    .where(and(eq(orders.id, id), eq(orders.status, 'placed')))
+    .returning({ id: orders.id });
+  return updated.length > 0;
 }

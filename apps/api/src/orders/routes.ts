@@ -1,7 +1,7 @@
 import { createOrderRequestSchema } from '@mini-checkout/contracts';
 import { Router } from 'express';
 import { z } from 'zod';
-import { createOrder, getOrder } from './service.ts';
+import { cancelOrder, createOrder, getOrder } from './service.ts';
 
 const headersSchema = z.object({ 'idempotency-key': z.uuid() });
 const paramsSchema = z.object({ id: z.uuid() });
@@ -19,4 +19,9 @@ orderRoutes.post('/api/orders', async (req, res) => {
 orderRoutes.get('/api/orders/:id', async (req, res) => {
   const { id } = paramsSchema.parse(req.params);
   res.json(await getOrder(id));
+});
+
+orderRoutes.post('/api/orders/:id/cancel', async (req, res) => {
+  const { id } = paramsSchema.parse(req.params);
+  res.json(await cancelOrder(id));
 });

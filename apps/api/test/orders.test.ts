@@ -162,3 +162,21 @@ test('keeps the name and price of a saved order', async () => {
     },
   ]);
 });
+
+test('returns stock once when an order is cancelled twice at once', async () => {
+  const created = await postOrder([{ productId: LAMP, quantity: 2 }], 3500);
+  expect(created.status).toBe(201);
+  expect(await readStocks()).toEqual([3, 1]);
+
+  const { id } = created.body as Order;
+  const responses = await Promise.all([
+    request(app).post(`/api/orders/${id}/cancel`),
+    request(app).post(`/api/orders/${id}/cancel`),
+  ]);
+
+  const statuses = responses.map((response) => response.status);
+  expect(statuses.sort()).toEqual([200, 409]);
+  const rejected = responses.find((response) => response.status === 409);
+  expect(rejected && errorOf(rejected).code).toBe('ORDER_ALREADY_CANCELLED');
+  expect(await readStocks()).toEqual([5, 1]);
+});
