@@ -62,7 +62,7 @@ export function ProductCard({ product }: { product: Product }) {
           </button>
           {inCart > 0 && (
             <p className={styles.inCart}>
-              {inCart} in cart{isAtLimit && ' (maximum)'}
+              {inCart} in cart{isAtLimit && ' (max)'}
             </p>
           )}
         </div>
