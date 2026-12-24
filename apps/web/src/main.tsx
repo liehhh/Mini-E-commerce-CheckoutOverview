@@ -3,6 +3,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { CartProvider } from './cart/CartProvider.tsx';
+import { CatalogPage } from './catalog/CatalogPage.tsx';
 import { Layout } from './components/Layout.tsx';
 import './global.css';
 import { NotFoundPage } from './NotFoundPage.tsx';
@@ -21,7 +22,10 @@ const queryClient = new QueryClient({
 const router = createBrowserRouter([
   {
     element: <Layout />,
-    children: [{ path: '*', element: <NotFoundPage /> }],
+    children: [
+      { path: '/', element: <CatalogPage /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
   },
 ]);
 

@@ -1,0 +1,81 @@
+/* On phones the image sits beside the text, so more products fit on screen. */
+.card {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+}
+
+.image,
+.soldOutImage {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.soldOutImage {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.price {
+  font-variant-numeric: tabular-nums;
+}
+
+.description {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.stock,
+.lowStock {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.stock {
+  color: var(--color-muted);
+}
+
+.lowStock {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+  /* Lines up the buttons of cards in the same row. */
+  margin-top: auto;
+}
+
+.inCart {
+  color: var(--color-accent);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+@media (min-width: 40rem) {
+  .card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}

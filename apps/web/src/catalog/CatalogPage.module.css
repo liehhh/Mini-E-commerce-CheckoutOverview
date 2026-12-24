@@ -1,0 +1,17 @@
+.grid {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.note {
+  margin-top: 1rem;
+  color: var(--color-muted);
+}
+
+@media (min-width: 40rem) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 3rem 1.75rem;
+  }
+}
