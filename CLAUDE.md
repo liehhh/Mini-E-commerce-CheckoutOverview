@@ -14,7 +14,7 @@ easy to explain, so prefer simple, readable code over clever code.
 ## Stack
 
 - npm workspaces: `apps/api`, `apps/web`, `packages/contracts`
-- TypeScript in strict mode on Node.js 26 (LTS)
+- TypeScript in strict mode on Node.js 26 (LTS), also tested on Node.js 24
 - API: Express, Zod, Drizzle, PostgreSQL 18
 - Web: React, Vite, React Router, TanStack Query, CSS Modules
 - Tests: Vitest and Supertest, plus one Playwright journey at the end
