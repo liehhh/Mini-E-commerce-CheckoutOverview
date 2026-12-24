@@ -38,7 +38,8 @@ async function start() {
     // Recreates library links on macOS and Linux if npm skipped install scripts.
     autoRehydrateSymlinks: true,
     initdbFlags: [
-      // No password: the server only listens on localhost.
+      // No password, because the server is local-only and holds sample data.
+      // PostgreSQL listens only on localhost unless configured otherwise.
       '--auth=trust',
       // PostgreSQL's built-in locale sorts and compares text the same on every OS.
       '--encoding=UTF8',

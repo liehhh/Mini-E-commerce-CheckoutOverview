@@ -35,6 +35,8 @@ easy to explain, so prefer simple, readable code over clever code.
   Never edit a migration that has been applied.
 - If `DATABASE_URL` is set, use that server. Otherwise use embedded PostgreSQL on
   port 5433, with its data in `.data/`.
+- Embedded PostgreSQL has no password and is for local development only. Any real
+  deployment must set `DATABASE_URL` to a server with its own login.
 - npm scripts must work in PowerShell, macOS and Linux.
 - Add a dependency or abstraction only when the current step needs it.
 - Never commit secrets. Keep `.env.example` up to date.
