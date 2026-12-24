@@ -16,7 +16,7 @@ easy to explain, so prefer simple, readable code over clever code.
 - npm workspaces: `apps/api`, `apps/web`, `packages/contracts`
 - TypeScript in strict mode on Node.js 26 (LTS)
 - API: Express, Zod, Drizzle, PostgreSQL 18
-- Web: React, Vite, TanStack Query
+- Web: React, Vite, React Router, TanStack Query, CSS Modules
 - Tests: Vitest and Supertest, plus one Playwright journey at the end
 - Local database: the `embedded-postgres` package, no Docker
 
@@ -26,7 +26,9 @@ easy to explain, so prefer simple, readable code over clever code.
   Pricing is pure functions.
 - Store money as integer cents.
 - Shipping is 500 cents, or free when the subtotal is 5000 cents or more.
-- The browser cart stores only product IDs and quantities.
+- The browser cart stores only product IDs and quantities. Every price and total
+  it shows comes from the API.
+- `scripts/dev.ts` starts the whole stack. The API package does not depend on Vite.
 - Node runs `.ts` files directly: use only erasable syntax (no enums, namespaces
   or parameter properties) and include `.ts` in relative imports.
 - Keep TypeScript below 6.1 until typescript-eslint supports newer versions.
@@ -76,7 +78,8 @@ Ask before adding any other test.
 
 ```sh
 npm install
-npm run dev            # database, migrations, seed and API, Ctrl+C stops all
+npm run dev            # database, migrations, seed, API and web app,
+                       # prints the shop's address, Ctrl+C stops all
 
 # or run the steps separately
 npm run db:start       # run PostgreSQL in this terminal, Ctrl+C stops it
@@ -87,6 +90,7 @@ npm run db:seed        # add the 12 products, skipping existing ones
 npm run db:reset       # delete the embedded data, then migrate and seed
 npm run db:generate -- --name=what_changed   # after changing schema.ts
 npm start              # start only the API
+npm run dev:web        # start only the web app, in another terminal
 npm run lint           # ESLint and Prettier check
 npm run format         # fix formatting
 npm run typecheck
