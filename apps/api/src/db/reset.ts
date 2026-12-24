@@ -1,18 +1,13 @@
 import { execSync } from 'node:child_process';
-import { relative } from 'node:path';
-import { pool } from './client.ts';
-import { embedded, externalUrl } from './config.ts';
+import { isProjectDatabase, pool } from './client.ts';
+import { externalUrl } from './config.ts';
 
 if (externalUrl) {
   throw new Error('Refusing to reset: DATABASE_URL is set.');
 }
 
 try {
-  // Another PostgreSQL could be using the port, so check whose data this is.
-  const { rows } = await pool.query<{ data_directory: string }>(
-    'SHOW data_directory',
-  );
-  if (relative(embedded.dataDir, rows[0]?.data_directory ?? '') !== '') {
+  if (!(await isProjectDatabase())) {
     throw new Error("Refusing to reset: this is not the project's database.");
   }
 

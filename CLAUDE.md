@@ -74,6 +74,9 @@ Ask before adding any other test.
 
 ```sh
 npm install
+npm run dev            # database, migrations, seed and API, Ctrl+C stops all
+
+# or run the steps separately
 npm run db:start       # run PostgreSQL in this terminal, Ctrl+C stops it
 
 # in a second terminal
@@ -81,6 +84,7 @@ npm run db:migrate     # apply migrations
 npm run db:seed        # add the 12 products, skipping existing ones
 npm run db:reset       # delete the embedded data, then migrate and seed
 npm run db:generate -- --name=what_changed   # after changing schema.ts
+npm start              # start only the API
 npm run lint           # ESLint and Prettier check
 npm run format         # fix formatting
 npm run typecheck

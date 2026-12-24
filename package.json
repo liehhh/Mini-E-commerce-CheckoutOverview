@@ -11,6 +11,7 @@
     "packages/*"
   ],
   "scripts": {
+    "dev": "npm run dev --workspace @mini-checkout/api",
     "start": "npm run start --workspace @mini-checkout/api",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",

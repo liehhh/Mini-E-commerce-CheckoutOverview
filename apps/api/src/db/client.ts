@@ -1,9 +1,18 @@
+import { relative } from 'node:path';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
-import { databaseUrl } from './config.ts';
+import { databaseUrl, embedded } from './config.ts';
 
 export const pool = new pg.Pool({
   connectionString: databaseUrl,
   connectionTimeoutMillis: 5000,
 });
 export const db = drizzle(pool);
+
+// Another PostgreSQL could be using our port, so check whose data it serves.
+export async function isProjectDatabase() {
+  const { rows } = await pool.query<{ data_directory: string }>(
+    'SHOW data_directory',
+  );
+  return relative(embedded.dataDir, rows[0]?.data_directory ?? '') === '';
+}
