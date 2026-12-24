@@ -4,22 +4,22 @@ import { productIdSchema } from './product.ts';
 export const MAX_CART_LINES = 50;
 export const MAX_QUANTITY = 99;
 
-export const cartItemSchema = z.object({
+export const cartItemSchema = z.strictObject({
   productId: productIdSchema,
   quantity: z.int().min(1).max(MAX_QUANTITY),
 });
 
-export const quoteRequestSchema = z.object({
-  items: z
-    .array(cartItemSchema)
-    .min(1)
-    .max(MAX_CART_LINES)
-    .refine(
-      (items) =>
-        new Set(items.map((item) => item.productId)).size === items.length,
-      'Each product can appear only once',
-    ),
-});
+export const cartItemsSchema = z
+  .array(cartItemSchema)
+  .min(1)
+  .max(MAX_CART_LINES)
+  .refine(
+    (items) =>
+      new Set(items.map((item) => item.productId)).size === items.length,
+    'Each product can appear only once',
+  );
+
+export const quoteRequestSchema = z.object({ items: cartItemsSchema });
 
 export const quoteLineSchema = z.object({
   productId: productIdSchema,
