@@ -14,6 +14,7 @@ import button from '../components/button.module.css';
 import { ItemList } from '../components/ItemList.tsx';
 import { Message } from '../components/Message.tsx';
 import page from '../components/page.module.css';
+import { PageHeading } from '../components/PageHeading.tsx';
 import { Summary } from '../components/Summary.tsx';
 import {
   useCheckout,
@@ -144,7 +145,7 @@ export function CheckoutPage() {
         <QuoteError onRetry={() => void quote.refetch()} />
       ) : shownQuote ? (
         <>
-          <h1>Checkout</h1>
+          <PageHeading>Checkout</PageHeading>
           <div className={page.columns}>
             {/* First, so customers on phones see the total before the button. */}
             <Summary

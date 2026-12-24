@@ -1,9 +1,12 @@
-import { Link, Outlet, ScrollRestoration } from 'react-router';
+import { useState } from 'react';
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { useCart } from '../cart/cart-context.ts';
 import styles from './Layout.module.css';
 
 export function Layout() {
   const { items } = useCart();
+  const location = useLocation();
+  const [firstLocation] = useState(location);
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
@@ -26,7 +29,8 @@ export function Layout() {
         </div>
       </header>
       <main className={styles.main} id="content" tabIndex={-1}>
-        <Outlet />
+        {/* Tells PageHeading whether to take focus. */}
+        <Outlet context={location !== firstLocation} />
       </main>
       <ScrollRestoration />
     </>

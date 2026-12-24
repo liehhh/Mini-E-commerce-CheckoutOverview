@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import styles from './Message.module.css';
+import { PageHeading } from './PageHeading.tsx';
 
 interface Props {
   title: string;
@@ -13,7 +14,7 @@ interface Props {
 export function Message({ title, text, action, role }: Props) {
   return (
     <div className={styles.message} role={role}>
-      <h1>{title}</h1>
+      <PageHeading>{title}</PageHeading>
       <p>{text}</p>
       {action}
     </div>

@@ -3,6 +3,7 @@ import { useCheckout } from '../checkout/checkout-context.ts';
 import button from '../components/button.module.css';
 import { Message } from '../components/Message.tsx';
 import page from '../components/page.module.css';
+import { PageHeading } from '../components/PageHeading.tsx';
 import { Summary } from '../components/Summary.tsx';
 import { useCart } from './cart-context.ts';
 import { CartLine } from './CartLine.tsx';
@@ -42,7 +43,7 @@ export function CartPage() {
         <QuoteError onRetry={() => void quote.refetch()} />
       ) : quote.data ? (
         <>
-          <h1>Cart</h1>
+          <PageHeading>Cart</PageHeading>
           <div className={page.columns}>
             <ul className={quote.isFetching ? styles.updating : undefined}>
               {quote.data.lines.map((line) => {

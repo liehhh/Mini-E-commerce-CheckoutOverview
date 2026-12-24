@@ -6,6 +6,7 @@ import button from '../components/button.module.css';
 import { ItemList } from '../components/ItemList.tsx';
 import { Message } from '../components/Message.tsx';
 import page from '../components/page.module.css';
+import { PageHeading } from '../components/PageHeading.tsx';
 import { Summary } from '../components/Summary.tsx';
 import { formatDate } from '../format.ts';
 import { CancelOrder } from './CancelOrder.tsx';
@@ -73,7 +74,7 @@ function OrderDetails({ order }: { order: Order }) {
   return (
     <>
       <title>{`${heading} | Stillroom`}</title>
-      <h1>{heading}</h1>
+      <PageHeading>{heading}</PageHeading>
       <p className={styles.intro}>
         {isCancelled
           ? 'This order is cancelled and its products are back in stock.'

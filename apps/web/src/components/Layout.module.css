@@ -67,6 +67,7 @@
   padding: clamp(2rem, 5vw, 3.5rem) var(--page-padding) 5rem;
 }
 
-.main:focus {
+.main:focus,
+.main h1:focus {
   outline: none;
 }
