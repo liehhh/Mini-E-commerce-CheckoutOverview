@@ -1,0 +1,28 @@
+/* Shared by buttons and by links that look like buttons. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-page);
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-accent);
+  color: var(--color-page);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
