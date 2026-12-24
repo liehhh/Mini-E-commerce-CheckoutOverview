@@ -83,4 +83,5 @@ npm run db:generate -- --name=what_changed   # after changing schema.ts
 npm run lint           # ESLint and Prettier check
 npm run format         # fix formatting
 npm run typecheck
+npm test
 ```
