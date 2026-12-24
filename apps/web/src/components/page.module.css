@@ -1,0 +1,20 @@
+/* Layout shared by the cart, checkout and order pages. */
+.notice {
+  margin-bottom: 2rem;
+  padding: 0.875rem 1rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+}
+
+.columns {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 56rem) {
+  .columns {
+    grid-template-columns: 1fr 21rem;
+    gap: 4rem;
+  }
+}

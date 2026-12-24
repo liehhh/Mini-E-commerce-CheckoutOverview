@@ -1,0 +1,45 @@
+.summary {
+  align-self: start;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.heading h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.heading p {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.375rem 0;
+}
+
+.summary dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.updating dd {
+  color: var(--color-muted);
+}
+
+.summary .total {
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
