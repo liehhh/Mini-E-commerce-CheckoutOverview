@@ -5,6 +5,7 @@
   --color-surface: #f3f5f6;
   --color-page: #ffffff;
   --color-accent: #2f5d50;
+  --color-error: #a3271c;
 
   --radius: 6px;
   --page-width: 75rem;
@@ -51,7 +52,12 @@ img {
   max-width: 100%;
 }
 
+a {
+  color: var(--color-accent);
+}
+
 button,
+input,
 select {
   color: inherit;
   font: inherit;

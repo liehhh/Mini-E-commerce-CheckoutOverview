@@ -6,6 +6,8 @@ import { ApiError } from './api.ts';
 import { CartPage } from './cart/CartPage.tsx';
 import { CartProvider } from './cart/CartProvider.tsx';
 import { CatalogPage } from './catalog/CatalogPage.tsx';
+import { CheckoutPage } from './checkout/CheckoutPage.tsx';
+import { CheckoutProvider } from './checkout/CheckoutProvider.tsx';
 import { Layout } from './components/Layout.tsx';
 import './global.css';
 import { NotFoundPage } from './NotFoundPage.tsx';
@@ -28,6 +30,7 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <CatalogPage /> },
       { path: '/cart', element: <CartPage /> },
+      { path: '/checkout', element: <CheckoutPage /> },
       { path: '/orders/:id', element: <OrderPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
@@ -38,7 +41,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <CartProvider>
-        <RouterProvider router={router} />
+        <CheckoutProvider>
+          <RouterProvider router={router} />
+        </CheckoutProvider>
       </CartProvider>
     </QueryClientProvider>
   </StrictMode>,

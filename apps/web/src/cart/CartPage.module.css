@@ -80,6 +80,16 @@
   color: var(--color-text);
 }
 
+.checkout {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+.checkoutProblem {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
 @media (min-width: 56rem) {
   .line {
     grid-template-columns: 7rem 1fr auto;

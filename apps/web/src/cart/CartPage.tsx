@@ -1,4 +1,5 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { useCheckout } from '../checkout/checkout-context.ts';
 import button from '../components/button.module.css';
 import { Message } from '../components/Message.tsx';
 import page from '../components/page.module.css';
@@ -11,12 +12,22 @@ import { useQuote } from './use-quote.ts';
 
 export function CartPage() {
   const { items, notice } = useCart();
+  const { attempt } = useCheckout();
   const quote = useQuote();
+  const navigate = useNavigate();
+  const canCheckout = !quote.isFetching && quote.data?.canCheckout;
 
   return (
     <>
       <title>Cart | Stillroom</title>
       {notice && <p className={page.notice}>{notice}</p>}
+      {attempt?.status === 'unknown' && (
+        <p className={page.notice}>
+          We could not confirm your last order, so it may already be placed.
+          Changing this cart does not change that order.{' '}
+          <Link to="/checkout">Finish your last order</Link>
+        </p>
+      )}
       {items.length === 0 ? (
         <Message
           title="Your cart is empty"
@@ -48,7 +59,28 @@ export function CartPage() {
                 );
               })}
             </ul>
-            <Summary totals={quote.data} isUpdating={quote.isFetching} />
+            <Summary totals={quote.data} isUpdating={quote.isFetching}>
+              {/* Stays focusable when blocked, so keyboard users can reach it
+                  and hear the reason. */}
+              <button
+                className={`${button.primary} ${styles.checkout}`}
+                aria-disabled={!canCheckout}
+                aria-describedby="summary-updating checkout-problem"
+                onClick={() => {
+                  if (canCheckout) {
+                    void navigate('/checkout');
+                  }
+                }}
+              >
+                Checkout
+              </button>
+              {!quote.isFetching && !quote.data.canCheckout && (
+                <p id="checkout-problem" className={styles.checkoutProblem}>
+                  Some products do not have enough stock. Fix them in your cart
+                  to continue.
+                </p>
+              )}
+            </Summary>
           </div>
         </>
       ) : (

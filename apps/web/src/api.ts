@@ -3,6 +3,7 @@ import {
   orderSchema,
   productSchema,
   quoteSchema,
+  type CreateOrderRequest,
   type ErrorDetail,
   type QuoteRequest,
 } from '@mini-checkout/contracts';
@@ -54,6 +55,16 @@ export function fetchQuote(items: QuoteRequest['items'], signal: AbortSignal) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ items } satisfies QuoteRequest),
     signal,
+  });
+}
+
+// Sending the same key and order again returns the first order, not a second one.
+export function createOrder(key: string, order: CreateOrderRequest) {
+  return request('/api/orders', orderSchema, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+    body: JSON.stringify(order),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
 }
 
