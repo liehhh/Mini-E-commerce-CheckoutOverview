@@ -22,6 +22,12 @@ export const logger = pino({
   serializers: { err: describeError },
 });
 
+// An order ID opens the order without a login, so it must not reach the logs.
+function describePath(url = '') {
+  const path = url.split('?')[0];
+  return path?.replace(/^(\/api\/orders\/)[^/]+/i, '$1:id');
+}
+
 export const requestLogger = pinoHttp({
   logger,
   genReqId: (_req, res) => {
@@ -37,7 +43,7 @@ export const requestLogger = pinoHttp({
     req: (req: IncomingMessage) => ({
       id: req.id,
       method: req.method,
-      path: req.url?.split('?')[0],
+      path: describePath(req.url),
     }),
     res: (res: ServerResponse) => ({ status: res.statusCode }),
   },
