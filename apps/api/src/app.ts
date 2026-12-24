@@ -1,4 +1,5 @@
 import express from 'express';
+import { cartRoutes } from './cart/routes.ts';
 import { errorHandler, notFoundHandler } from './errors.ts';
 import { healthRoutes } from './health.ts';
 import { requestLogger } from './logger.ts';
@@ -13,6 +14,7 @@ export function createApp() {
 
   app.use(healthRoutes);
   app.use(productRoutes);
+  app.use(cartRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

@@ -17,7 +17,10 @@ export function describeError(error: Error) {
   };
 }
 
-export const logger = pino({ serializers: { err: describeError } });
+export const logger = pino({
+  level: process.env.LOG_LEVEL || 'info',
+  serializers: { err: describeError },
+});
 
 export const requestLogger = pinoHttp({
   logger,

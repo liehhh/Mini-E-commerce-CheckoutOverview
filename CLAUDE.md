@@ -59,6 +59,7 @@ easy to explain, so prefer simple, readable code over clever code.
 Keep the suite small: about 10-15 tests in the finished project, covering only:
 
 - the shipping price boundary
+- cart quotes: mixed valid, short-stock and unknown lines, and invalid requests
 - a tampered total and insufficient stock, with nothing saved
 - concurrent purchases and repeated requests
 - price history on saved orders, and cancelling twice
