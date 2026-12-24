@@ -6,7 +6,7 @@ import { pinoHttp } from 'pino-http';
 // Drizzle puts query values in its message and keeps the original error in
 // `cause`. PostgreSQL puts values in `detail`. Both can hold customer data, so
 // log only these fields of the original error.
-export function describeError(error: Error) {
+function describeError(error: Error) {
   const source = error.cause instanceof Error ? error.cause : error;
 
   return {
