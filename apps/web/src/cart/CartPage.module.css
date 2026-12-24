@@ -1,0 +1,144 @@
+.notice {
+  margin-bottom: 2rem;
+  padding: 0.875rem 1rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+}
+
+.content {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.updating .amount {
+  color: var(--color-muted);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 5rem 1fr auto;
+  gap: 0.75rem 1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.line img {
+  grid-row: span 3;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.unitPrice {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.lineTotal {
+  font-weight: 600;
+}
+
+.problem,
+.controls {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.problem {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--color-text);
+  background: var(--color-surface);
+}
+
+.controls label {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.controls select {
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius);
+  background: var(--color-page);
+}
+
+.remove {
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--color-text);
+}
+
+.summary {
+  align-self: start;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.summaryHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.summaryHeading h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.summaryHeading p {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.375rem 0;
+}
+
+.summary .total {
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+@media (min-width: 56rem) {
+  .content {
+    grid-template-columns: 1fr 21rem;
+    gap: 4rem;
+  }
+
+  .line {
+    grid-template-columns: 7rem 1fr auto;
+    column-gap: 1.5rem;
+  }
+}

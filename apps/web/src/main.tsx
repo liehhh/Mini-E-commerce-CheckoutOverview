@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
+import { CartPage } from './cart/CartPage.tsx';
 import { CartProvider } from './cart/CartProvider.tsx';
 import { CatalogPage } from './catalog/CatalogPage.tsx';
 import { Layout } from './components/Layout.tsx';
@@ -24,6 +25,7 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { path: '/', element: <CatalogPage /> },
+      { path: '/cart', element: <CartPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },
