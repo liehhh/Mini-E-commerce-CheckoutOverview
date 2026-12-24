@@ -14,6 +14,7 @@
     "dev": "node --env-file-if-exists=.env scripts/dev.ts",
     "dev:web": "npm run dev --workspace @mini-checkout/web",
     "start": "npm run start --workspace @mini-checkout/api",
+    "build": "npm run build --workspaces --if-present",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --project scripts && npm run typecheck --workspaces --if-present",

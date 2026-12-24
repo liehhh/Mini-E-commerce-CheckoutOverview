@@ -91,6 +91,7 @@ npm run db:reset       # delete the embedded data, then migrate and seed
 npm run db:generate -- --name=what_changed   # after changing schema.ts
 npm start              # start only the API
 npm run dev:web        # start only the web app, in another terminal
+npm run build          # build the web app into apps/web/dist
 npm run lint           # ESLint and Prettier check
 npm run format         # fix formatting
 npm run typecheck
