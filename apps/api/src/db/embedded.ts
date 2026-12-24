@@ -1,6 +1,8 @@
+import { spawn, type ChildProcess } from 'node:child_process';
+import { once } from 'node:events';
 import { existsSync } from 'node:fs';
 import { connect } from 'node:net';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import EmbeddedPostgres from 'embedded-postgres';
 import { embedded } from './config.ts';
@@ -17,30 +19,47 @@ export const initdbFlags = [
   '--lc-messages=C',
 ];
 
-const pidFile = join(embedded.dataDir, 'postmaster.pid');
+// Must be below 5 seconds, when the package ends our process after Ctrl+C.
+const STOP_LIMIT_MS = 4000;
 
-class LocalPostgres extends EmbeddedPostgres {
+// On Windows the package stops PostgreSQL with `taskkill /t`, which kills its
+// worker processes first. PostgreSQL can start a new worker just before it is
+// killed itself. That worker is left running and keeps our process open too, so
+// ask PostgreSQL to shut itself down instead.
+export class LocalPostgres extends EmbeddedPostgres {
   private stopping?: Promise<void>;
 
-  // Called by the package on Ctrl+C, and by our own code after a failure.
+  // Called by the package on Ctrl+C, and by our own code.
   override stop() {
-    this.stopping ??= this.shutDown();
+    this.stopping ??=
+      process.platform === 'win32' ? this.stopOnWindows() : super.stop();
     return this.stopping;
   }
 
-  private async shutDown() {
-    // On Windows the package force-kills the server. After Ctrl+C, which also
-    // reaches PostgreSQL, give it time to shut down cleanly first. It deletes
-    // this file when it is done.
-    if (process.platform === 'win32') {
-      for (let i = 0; i < 30 && existsSync(pidFile); i++) {
-        await sleep(100);
-      }
-      if (!existsSync(pidFile)) {
-        return;
-      }
+  private async stopOnWindows() {
+    // The package marks this field private, but has no other way to reach it.
+    const server = this['process'] as ChildProcess | undefined;
+    if (!server || server.exitCode !== null) {
+      return;
     }
-    await super.stop();
+
+    const exited = once(server, 'exit').then(() => true);
+    const pgCtl = spawn(
+      join(dirname(server.spawnfile), 'pg_ctl'),
+      ['stop', '-D', this.options.databaseDir, '-m', 'fast', '--no-wait'],
+      { stdio: 'ignore' },
+    );
+    pgCtl.once('error', (error) => console.error(error.message));
+
+    const timeLimit = sleep(STOP_LIMIT_MS, false, { ref: false });
+    if (!(await Promise.race([exited, timeLimit]))) {
+      console.error(
+        `PostgreSQL did not stop within ${STOP_LIMIT_MS / 1000} seconds, ` +
+          `so its process ${server.pid} was ended. No saved data is lost.`,
+      );
+      server.kill();
+      await exited;
+    }
   }
 }
 

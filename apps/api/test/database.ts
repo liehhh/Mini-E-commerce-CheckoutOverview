@@ -6,8 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
-import EmbeddedPostgres from 'embedded-postgres';
-import { initdbFlags } from '../src/db/embedded.ts';
+import { initdbFlags, LocalPostgres } from '../src/db/embedded.ts';
 
 const migrationsFolder = resolve(import.meta.dirname, '../drizzle');
 const envFile = resolve(import.meta.dirname, '../../../.env');
@@ -25,7 +24,7 @@ async function findFreePort() {
 async function startTemporaryDatabase() {
   const databaseDir = await mkdtemp(join(tmpdir(), 'mini-checkout-test-'));
   const port = await findFreePort();
-  const server = new EmbeddedPostgres({
+  const server = new LocalPostgres({
     databaseDir,
     port,
     autoRehydrateSymlinks: true,
