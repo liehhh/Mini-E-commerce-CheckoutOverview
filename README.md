@@ -137,5 +137,3 @@ Database constraints back up the code: stock cannot be negative, totals must add
 ## Use of AI
 
 Claude Code wrote most of the code from my prompts. I set the requirements, approved the plans and reviewed the results.
-
-> **TODO (author):** finish this section in my own words.
